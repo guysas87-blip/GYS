@@ -44,6 +44,11 @@ if ( ! class_exists( 'Amin_Variations_UI' ) ) {
         private function init(): void {
             add_action( 'plugins_loaded', [ $this, 'load_textdomain' ] );
 
+            if ( ! $this->is_woocommerce_active() ) {
+                add_action( 'admin_notices', [ $this, 'render_missing_woocommerce_notice' ] );
+                return;
+            }
+
             new Amin_Variations_UI_Settings();
             new Amin_Variations_UI_Product_Meta();
             new Amin_Variations_UI_Gallery();
@@ -53,6 +58,20 @@ if ( ! class_exists( 'Amin_Variations_UI' ) ) {
             } else {
                 new Amin_Variations_UI_Frontend();
             }
+        }
+
+        private function is_woocommerce_active(): bool {
+            return class_exists( 'WooCommerce' );
+        }
+
+        public function render_missing_woocommerce_notice(): void {
+            if ( ! current_user_can( 'activate_plugins' ) ) {
+                return;
+            }
+
+            echo '<div class="notice notice-error"><p>';
+            echo esc_html__( 'Amin Variations UI requires WooCommerce to be installed and active.', 'amin-variations-ui' );
+            echo '</p></div>';
         }
 
         public function load_textdomain(): void {
