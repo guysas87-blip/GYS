@@ -18,7 +18,7 @@ if ( ! class_exists( 'Amin_Variations_UI' ) ) {
         public function __construct() {
             $this->define_constants();
             $this->includes();
-            $this->init();
+            add_action( 'plugins_loaded', [ $this, 'init' ] );
         }
 
         private function define_constants(): void {
@@ -41,8 +41,8 @@ if ( ! class_exists( 'Amin_Variations_UI' ) ) {
             require_once AMIN_VARIATIONS_UI_PATH . 'includes/class-frontend.php';
         }
 
-        private function init(): void {
-            add_action( 'plugins_loaded', [ $this, 'load_textdomain' ] );
+        public function init(): void {
+            $this->load_textdomain();
 
             if ( ! $this->is_woocommerce_active() ) {
                 add_action( 'admin_notices', [ $this, 'render_missing_woocommerce_notice' ] );
