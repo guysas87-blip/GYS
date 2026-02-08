@@ -1,0 +1,58 @@
+.amin-variations-wrapper select {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.amin-variations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.amin-variations__option {
+  border: 1px solid #d0d0d0;
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.amin-variations__option .amin-variations__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.amin-variations__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.amin-variations__option.is-selected,
+.amin-variations__option[aria-pressed='true'] {
+  border-color: #1f6fed;
+  box-shadow: 0 0 0 2px rgba(31, 111, 237, 0.2);
+}
+
+.amin-variations__option:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.amin-variations__label {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .amin-variations {
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  }
+}
