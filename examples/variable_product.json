@@ -1,0 +1,20 @@
+{
+  "name": "Running Shoe",
+  "type": "variable",
+  "description": "High quality running shoe",
+  "short_description": "Comfort shoe",
+  "attributes": [
+    {
+      "name": "Color",
+      "visible": true,
+      "variation": true,
+      "options": ["Black", "White", "Blue"]
+    },
+    {
+      "name": "Size",
+      "visible": true,
+      "variation": true,
+      "options": ["40", "41", "42", "43"]
+    }
+  ]
+}
