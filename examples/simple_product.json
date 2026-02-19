@@ -1,0 +1,10 @@
+{
+  "name": "Simple Demo Product",
+  "type": "simple",
+  "regular_price": "99.00",
+  "description": "Full description",
+  "short_description": "Short description",
+  "sku": "SIMPLE-001",
+  "manage_stock": true,
+  "stock_quantity": 15
+}
