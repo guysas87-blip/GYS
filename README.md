@@ -10,6 +10,7 @@
 - משיכת רשימת התכונות הקיימות באתר לבחירה מתוך התוכנה.
 - בניית וריאציות אוטומטית לפי קומבינציות של תכונות (למשל: צבעים × מידות).
 - ארכיטקטורה מודולרית עם Plugins (הרחבה ללא שינוי קוד ליבה).
+- מצב אינטראקטיבי: הרצת `python main.py` ללא פרמטרים פותחת תפריט עבודה במקום שגיאה.
 
 ## מבנה הפרויקט
 
@@ -18,7 +19,8 @@
 - `gys_product_manager/services/product_service.py` – פעולות מוצר ולוגיקת יצירת וריאציות.
 - `gys_product_manager/plugin_manager.py` – טעינת תוספים מתיקייה נפרדת.
 - `gys_product_manager/app.py` – שכבת Orchestration של המערכת.
-- `gys_product_manager/cli.py` – ממשק שורת פקודה.
+- `gys_product_manager/cli.py` – ממשק שורת פקודה + מצב אינטראקטיבי.
+- `gys_product_manager/interactive.py` – תפריט עבודה למשתמש שמריץ ללא ארגומנטים.
 - `gys_product_manager/plugins/` – הרחבות חיצוניות.
 
 ## התקנה
@@ -42,31 +44,42 @@ pip install -r requirements.txt
 }
 ```
 
-## שימוש
+## שימוש מהיר (ללא פרמטרים)
+
+```bash
+python main.py
+```
+
+אם קובץ `api_config.json` קיים, ייפתח תפריט אינטראקטיבי לניהול המוצרים.
+
+## שימוש ב-CLI
+
+> ברירת מחדל ל־config: `api_config.json`. ניתן לשנות עם `--config`.
 
 ### 1) טעינת מוצר מלא מהאתר
 
 ```bash
-python main.py --config api_config.json get-product 123
+python main.py get-product 123
+python main.py --config my_config.json get-product 123
 ```
 
 ### 2) שליפת תכונות קיימות מהאתר
 
 ```bash
-python main.py --config api_config.json list-attributes
+python main.py list-attributes
 ```
 
 ### 3) יצירת מוצר חדש או עדכון מוצר קיים
 
 ```bash
-python main.py --config api_config.json save-product --product-json examples/simple_product.json
-python main.py --config api_config.json save-product --product-json examples/simple_product.json --product-id 123
+python main.py save-product --product-json examples/simple_product.json
+python main.py save-product --product-json examples/simple_product.json --product-id 123
 ```
 
 ### 4) בניית מוצר עם וריאציות רבות אוטומטית
 
 ```bash
-python main.py --config api_config.json build-variable \
+python main.py build-variable \
   --product-json examples/variable_product.json \
   --regular-price 299.00 \
   --sku-prefix SHOE
@@ -81,5 +94,5 @@ python main.py --config api_config.json build-variable \
 דוגמה קיימת: `sample_extension.py` שמוסיף פקודת `health`.
 
 ```bash
-python main.py --config api_config.json health
+python main.py health
 ```
